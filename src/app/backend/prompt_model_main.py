@@ -251,6 +251,16 @@ def output(num_decks_to_generate, meta_percentage, input_cards, excluded_cards, 
     elif num_decks_to_generate > MAX_DECKS_TO_GENERATE:
         num_decks_to_generate = MAX_DECKS_TO_GENERATE
 
+    if force_wincon:
+        unavailable_cards = set(excluded_cards + cards_to_remove)
+        available_wincons = set()
+        for wincon_id in wincon_ids:
+            wincon_name = card_names[wincon_id]
+            if wincon_name not in unavailable_cards:
+                available_wincons.add(wincon_name)
+        if len(available_wincons) < 1:
+            raise ValueError("No wincons available")
+
     unique_decks_generated = []
     attempts = 0
     while len(unique_decks_generated) < num_decks_to_generate and attempts < MAX_DECK_ATTEMPTS:
@@ -266,7 +276,6 @@ def output(num_decks_to_generate, meta_percentage, input_cards, excluded_cards, 
                 deck_already_generated = True
                 break
 
-        #if has_wincon and not deck_already_generated:
         if not deck_already_generated:
             for id in picked_wincons:
                 used_wincons_names[id] = True
@@ -288,8 +297,18 @@ def duel_output(meta_percentage, excluded_cards, used_wincons, force_wincon=Fals
     for card in card_ids:
         if card not in unavailable_cards:
             available_base_cards.add(get_base_card(card))
+
     if len(available_base_cards) < (DECK_SIZE * DUEL_DECKS_TO_GENERATE):
         raise ValueError(f"Player does not have enough cards unlocked or has too many cards excluded.")
+
+    if force_wincon:
+        available_wincons = set()
+        for wincon_id in wincon_ids:
+            wincon_name = card_names[wincon_id]
+            if wincon_name not in unavailable_cards:
+                available_wincons.add(get_base_card(wincon_name))
+        if len(available_wincons) < DUEL_DECKS_TO_GENERATE:
+            raise ValueError("Not enough wincons available.")
 
     for wincon_id in used_wincons:
         used_wincons[wincon_id] = False
