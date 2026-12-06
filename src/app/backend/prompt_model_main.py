@@ -209,7 +209,7 @@ def generate_deck(meta_percentage, input_cards, excluded_cards, used_wincons, fo
     picked_wincons = []
     has_wincon = False
     for card in input_cards:
-        if card_ids[card] in wincon_ids:
+        if card_ids[card] in hard_wincon_ids:
             has_wincon = True
         if card_ids[card] in used_wincons:
             used_wincons[card_ids[card]] = True
@@ -231,7 +231,7 @@ def generate_deck(meta_percentage, input_cards, excluded_cards, used_wincons, fo
         if is_duplicate:
             continue
 
-        if prediction in wincon_ids:
+        if prediction in hard_wincon_ids:
             has_wincon = True
         if prediction in used_wincons:
             picked_wincons.append(prediction)
@@ -254,7 +254,7 @@ def output(num_decks_to_generate, meta_percentage, input_cards, excluded_cards, 
     if force_wincon:
         unavailable_cards = set(excluded_cards + cards_to_remove)
         available_wincons = set()
-        for wincon_id in wincon_ids:
+        for wincon_id in hard_wincon_ids:
             wincon_name = card_names[wincon_id]
             if wincon_name not in unavailable_cards:
                 available_wincons.add(wincon_name)
@@ -303,7 +303,7 @@ def duel_output(meta_percentage, excluded_cards, used_wincons, force_wincon=Fals
 
     if force_wincon:
         available_wincons = set()
-        for wincon_id in wincon_ids:
+        for wincon_id in hard_wincon_ids:
             wincon_name = card_names[wincon_id]
             if wincon_name not in unavailable_cards:
                 available_wincons.add(get_base_card(wincon_name))
