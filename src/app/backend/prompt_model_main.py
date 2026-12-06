@@ -259,7 +259,7 @@ def output(num_decks_to_generate, meta_percentage, input_cards, excluded_cards, 
             if wincon_name not in unavailable_cards:
                 available_wincons.add(wincon_name)
         if len(available_wincons) < 1:
-            raise ValueError("No wincons available")
+            raise ValueError("Not enough wincons available.")
 
     unique_decks_generated = []
     attempts = 0
