@@ -219,7 +219,7 @@ def generate_deck(meta_percentage, input_cards, excluded_cards, used_wincons, fo
         attempts += 1
 
         cards_generated = len(out_deck) - len(input_cards)
-        force = force_wincon and not has_wincon and (cards_generated == FORCED_WINCON_INDEX)
+        force = force_wincon and not has_wincon and cards_generated <= FORCED_WINCON_INDEX
         prediction = generate_next_card(meta_percentage, out_deck, excluded_cards, force_wincon=force)
         if prediction is None:
             continue
